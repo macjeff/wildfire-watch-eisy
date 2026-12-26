@@ -1,5 +1,7 @@
 # Wildfire Watch for eisy
 
+![Wildfire Watch](wildfire-watch.png)
+
 Wildfire Watch tells you the moment a new wildfire starts or a nearby fire grows fast, and shows the three closest fires to your ZIP code with miles, direction, acres, percent contained, days burning, name and county. It also rates the next 24 hours of fire weather (Low, Elevated, Critical or Extreme), shows the 7-day rain forecast, and brings Red Flag Warnings, fire weather watches and smoke advisories to your eisy. Free. No account and no key.
 
 - Fire Summary: No Fires Nearby, Fires Nearby or Fire Very Close, how many fires are in range and the miles to the nearest
