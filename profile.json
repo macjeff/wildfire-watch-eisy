@@ -1,0 +1,528 @@
+{
+  "editors": [
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-1",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_state",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-5",
+          "names": {
+            "0": "No Fire",
+            "1": "Not Contained",
+            "2": "Partly Contained",
+            "3": "Mostly Contained",
+            "4": "Contained",
+            "5": "Containment Unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_sum",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-2",
+          "names": {
+            "0": "No Fires Nearby",
+            "1": "Fires Nearby",
+            "2": "Fire Very Close"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_dir",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-8",
+          "names": {
+            "0": "None",
+            "1": "North",
+            "2": "Northeast",
+            "3": "East",
+            "4": "Southeast",
+            "5": "South",
+            "6": "Southwest",
+            "7": "West",
+            "8": "Northwest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_text",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0",
+          "names": {
+            "0": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_mi",
+      "ranges": [
+        {
+          "uom": "116",
+          "min": 0,
+          "max": 10000,
+          "step": 0.1,
+          "prec": 1
+        }
+      ]
+    },
+    {
+      "id": "wf_num",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 100000000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "wf_pct",
+      "ranges": [
+        {
+          "uom": "51",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "wf_alert",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-6",
+          "names": {
+            "0": "No Fire Alert",
+            "1": "Fire Warning",
+            "2": "Red Flag Warning",
+            "3": "Fire Weather Watch",
+            "4": "Extreme Fire Danger",
+            "5": "Dense Smoke Advisory",
+            "6": "Special Weather Statement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_min",
+      "ranges": [
+        {
+          "uom": "45",
+          "min": 0,
+          "max": 100000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "wf_rain",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-2",
+          "names": {
+            "0": "Little Or No Rain",
+            "1": "Some Rain",
+            "2": "Good Soaking"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_in",
+      "ranges": [
+        {
+          "uom": "105",
+          "min": 0,
+          "max": 200,
+          "step": 0.01,
+          "prec": 2
+        }
+      ]
+    },
+    {
+      "id": "wf_act",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-2",
+          "names": {
+            "0": "Quiet",
+            "1": "New Fire",
+            "2": "Fire Growing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_dng",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-3",
+          "names": {
+            "0": "Low",
+            "1": "Elevated",
+            "2": "Critical",
+            "3": "Extreme"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_mph",
+      "ranges": [
+        {
+          "uom": "48",
+          "min": 0,
+          "max": 250,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "wf_rh",
+      "ranges": [
+        {
+          "uom": "22",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "WildfireWatch",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "REFRESH",
+            "name": "Update Now",
+            "native": "false"
+          },
+          {
+            "id": "RESTART",
+            "name": "Restart Plugin",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "rain",
+      "name": "Rain Next 7 Days",
+      "icon": "Weather",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Rain",
+          "editor": "wf_rain"
+        },
+        {
+          "id": "GV1",
+          "name": "Rain Next 7 Days",
+          "editor": "wf_in"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "summary",
+      "name": "Fire Summary",
+      "icon": "Weather",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Wildfires",
+          "editor": "wf_sum"
+        },
+        {
+          "id": "GV1",
+          "name": "Fires In Range",
+          "editor": "wf_num"
+        },
+        {
+          "id": "GV2",
+          "name": "Nearest Fire",
+          "editor": "wf_mi"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "fire",
+      "name": "Fire",
+      "icon": "Sensor",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Fire",
+          "editor": "wf_state"
+        },
+        {
+          "id": "GV1",
+          "name": "Miles Away",
+          "editor": "wf_mi"
+        },
+        {
+          "id": "GV4",
+          "name": "Direction",
+          "editor": "wf_dir"
+        },
+        {
+          "id": "GV2",
+          "name": "Acres",
+          "editor": "wf_num"
+        },
+        {
+          "id": "GV3",
+          "name": "Contained",
+          "editor": "wf_pct"
+        },
+        {
+          "id": "GV7",
+          "name": "Days Burning",
+          "editor": "wf_num"
+        },
+        {
+          "id": "GV5",
+          "name": "Name",
+          "editor": "wf_text"
+        },
+        {
+          "id": "GV6",
+          "name": "County",
+          "editor": "wf_text"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "alert",
+      "name": "Alert",
+      "icon": "Siren",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Alert",
+          "editor": "wf_alert"
+        },
+        {
+          "id": "GV1",
+          "name": "Minutes Left",
+          "editor": "wf_min"
+        },
+        {
+          "id": "GV2",
+          "name": "Headline",
+          "editor": "wf_text"
+        },
+        {
+          "id": "GV9",
+          "name": "What To Do",
+          "editor": "wf_text"
+        },
+        {
+          "id": "GV10",
+          "name": "Area",
+          "editor": "wf_text"
+        },
+        {
+          "id": "GV3",
+          "name": "Details 1",
+          "editor": "wf_text"
+        },
+        {
+          "id": "GV4",
+          "name": "Details 2",
+          "editor": "wf_text"
+        },
+        {
+          "id": "GV5",
+          "name": "Details 3",
+          "editor": "wf_text"
+        },
+        {
+          "id": "GV6",
+          "name": "Details 4",
+          "editor": "wf_text"
+        },
+        {
+          "id": "GV7",
+          "name": "Details 5",
+          "editor": "wf_text"
+        },
+        {
+          "id": "GV8",
+          "name": "Details 6",
+          "editor": "wf_text"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "activity",
+      "name": "Fire Activity",
+      "icon": "Siren",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Fire Activity",
+          "editor": "wf_act"
+        },
+        {
+          "id": "GV1",
+          "name": "New Fires 24 Hours",
+          "editor": "wf_num"
+        },
+        {
+          "id": "GV2",
+          "name": "Acres Burning",
+          "editor": "wf_num"
+        },
+        {
+          "id": "GV3",
+          "name": "Biggest Fire",
+          "editor": "wf_num"
+        },
+        {
+          "id": "GV4",
+          "name": "Newest Fire",
+          "editor": "wf_text"
+        },
+        {
+          "id": "GV5",
+          "name": "Last Event",
+          "editor": "wf_text"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "weather",
+      "name": "Fire Weather",
+      "icon": "Weather",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Fire Weather",
+          "editor": "wf_dng"
+        },
+        {
+          "id": "GV1",
+          "name": "Lowest Humidity",
+          "editor": "wf_rh"
+        },
+        {
+          "id": "GV2",
+          "name": "Strongest Wind",
+          "editor": "wf_mph"
+        },
+        {
+          "id": "GV3",
+          "name": "Strongest Gust",
+          "editor": "wf_mph"
+        },
+        {
+          "id": "GV4",
+          "name": "Wind From",
+          "editor": "wf_dir"
+        },
+        {
+          "id": "GV5",
+          "name": "Critical Hours",
+          "editor": "wf_num"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Wildfire Watch for eisy
+
+Wildfire Watch tells you the moment a new wildfire starts or a nearby fire grows fast, and shows the three closest fires to your ZIP code with miles, direction, acres, percent contained, days burning, name and county. It also rates the next 24 hours of fire weather (Low, Elevated, Critical or Extreme), shows the 7-day rain forecast, and brings Red Flag Warnings, fire weather watches and smoke advisories to your eisy. Free. No account and no key.
+
+- Fire Summary: No Fires Nearby, Fires Nearby or Fire Very Close, how many fires are in range and the miles to the nearest
+- Fire Activity: Quiet, New Fire or Fire Growing (held for 6 hours so your programs can act), new fires in the last 24 hours, acres burning, the biggest fire, the newest fire, and a Last Event line with name, county, miles and direction to drop into a notification
+- Fire 1, 2 and 3: the three closest active fires from the National Interagency Fire Center, within the distance you choose
+- Fire Weather: Low, Elevated, Critical or Extreme for the next 24 hours from National Weather Service humidity, wind and gusts, with the lowest humidity, strongest wind and gust, the direction the wind blows from, and how many of the next 48 hours are critical
+- Rain Next 7 Days: inches forecast, rated Little Or No Rain, Some Rain or Good Soaking
+- Three alert nodes for Red Flag Warnings, Fire Weather Watches, fire warnings, extreme fire danger and dense smoke advisories, with headline, what to do, the area and the full text in six detail boxes and on the plugin page; they clear on their own
+- Up to FIVE ZIP codes: family, a second home or a cabin. Each extra ZIP gets its own Fire Summary and Fire Activity, with new-fire and growing-fire alerts. Fire weather, rain and the alert nodes follow your first ZIP code
+- Checks every 15 minutes, with Update Now and Restart Plugin buttons, and works with Plugin Watch
+- Alerts cover your whole county, or only the spot at your ZIP code if you choose
+
+How it decides: a fire is New if it was not seen before and was discovered within the last 2 days. A fire is Growing when it gains 25 percent and at least 100 acres in a day. The first check after you install only learns what is already burning, so you do not get a flood of alerts.
+
+Program ideas: if Fire Activity is New Fire, send a notification with Last Event; if Fire Weather is Critical or Extreme, skip burning and sprinklers; if Fire Summary is Fire Very Close, flash the lights.
+
+Good to know: United States only. Very new fires can be missing from the fire data for a while. Wildfire Watch is a convenience, not a safety system: follow official evacuation orders and never rely on it for life safety. Your ZIP code is sent once to the free zippopotam.us service to find your map position. Data: National Interagency Fire Center and National Weather Service. Not affiliated with either.
+
+FULLY COMPATIBLE WITH NEW EISY PLUGINS.
+
+
+## Changelog
+
+1.0.0 - December 26, 2026
+- First store release.
