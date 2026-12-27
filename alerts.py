@@ -126,6 +126,8 @@ def page(ctl):
         for i, a in enumerate((getattr(ctl, '_alerts', None) or [])[:3]):
             body = '<br><br>'.join(html.escape(x).replace('\n', '<br>') for x in a['full'] if x)
             wanted['alert%d' % (i + 1)] = '<b>%s</b><br>%s' % (html.escape(a['head'] or a['event']), body)
+    if not str((getattr(ctl, '_params', {}) or {}).get('address') or '').strip():
+        wanted['address'] = '<b>Wildfire Watch: type in your street address</b><br>Open Configuration, type your street address in <b>address</b> (for example 100 Main St, Springfield, IL) and press Save Changes. This message goes away when you do.'
     if wanted == getattr(ctl, '_page_shown', None):
         return
     ctl._page_shown = wanted
