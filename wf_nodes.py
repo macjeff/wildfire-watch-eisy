@@ -63,6 +63,7 @@ class Activity(udi_interface.Node):
         {'driver': 'GV3', 'value': 0, 'uom': 56, 'name': 'Biggest Fire'},
         {'driver': 'GV4', 'value': 0, 'uom': 25, 'name': 'Newest Fire'},
         {'driver': 'GV5', 'value': 0, 'uom': 25, 'name': 'Last Event'},
+        {'driver': 'GV6', 'value': 0, 'uom': 56, 'name': 'Contained This Week'},
     ]
     commands = {}
 
@@ -191,6 +192,8 @@ class Summary(udi_interface.Node):
         {'driver': 'ST', 'value': 0, 'uom': 25, 'name': 'Wildfires'},
         {'driver': 'GV1', 'value': 0, 'uom': 56, 'name': 'Fires In Range'},
         {'driver': 'GV2', 'value': 0, 'uom': 116, 'name': 'Nearest Fire'},
+        {'driver': 'GV3', 'value': 0, 'uom': 25, 'name': 'Direction of Nearest'},
+        {'driver': 'GV4', 'value': 100000, 'uom': 10, 'name': 'Days Since Newest Fire'},
     ]
     commands = {}
 
@@ -395,6 +398,8 @@ def refresh_now(ctl):
         top.setDriver('ST', 0 if not found else (2 if found[0]['GV1'] <= close else 1))
         top.setDriver('GV1', len(found))
         top.setDriver('GV2', found[0]['GV1'] if found else 0)
+        top.setDriver('GV3', found[0]['GV4'] if found else 0)
+        top.setDriver('GV4', int(min(f['age_h'] for f in found) // 24) if found else 100000)
         activity_update(ctl, ctl._nodes['activity'], found, now)
         extra_places(ctl, params, radius, close, smallest, now)
         grid = grid_for(here)
@@ -403,4 +408,10 @@ def refresh_now(ctl):
             weather_update(ctl, grid)
         except Exception as ex:
             LOGGER.warning('Wildfire Watch fire weather: %s', ex)
+        try:
+            import wf_alerts
+            wf_alerts.after(ctl, found)
+            ctl._nodes['activity'].setDriver('GV6', wf_alerts.week_contained(ctl))
+        except Exception as ex:
+            LOGGER.warning('Wildfire Watch: extra alerts failed: %s', ex)
     kit.run(ctl, 'Wildfire Watch', work)

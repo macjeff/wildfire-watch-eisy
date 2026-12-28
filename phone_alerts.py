@@ -142,6 +142,15 @@ def check(ctl, p, state):
     return due
 
 
+def local(ctl, p):
+    """Settings kept on this eisy only: persist/phone_local.json wins over the Configuration page."""
+    try:
+        with open(os.path.join(ctl.persist_dir, 'phone_local.json'), 'r', encoding='utf-8') as f:
+            return dict(p, **json.load(f))
+    except (OSError, ValueError, TypeError):
+        return p
+
+
 def notice_targets(p):
     """(phone, alexa): the two settings "Alert on plugin problem to UD Mobile" and "... to Alexa"."""
     low = {str(k).strip().lower(): str(v).strip().lower() for k, v in p.items()}
@@ -182,7 +191,7 @@ def _run(ctl, attr):
     time.sleep(WARMUP)
     while True:
         try:
-            p = getattr(ctl, attr, None) or {}
+            p = local(ctl, getattr(ctl, attr, None) or {})
             had = list(state.get('_notices', []))
             send_notices(ctl, p, state, TITLE)
             if state.get('_notices', []) != had:
@@ -214,5 +223,5 @@ def watch(ctl, attr):
 
 def test(ctl, attr):
     from phone_rules import TITLE
-    if send(ctl, TITLE, 'Test alert. Phone alerts are working.', getattr(ctl, attr, None) or {}):
+    if send(ctl, TITLE, 'Test alert. Phone alerts are working.', local(ctl, getattr(ctl, attr, None) or {})):
         LOGGER.warning('Test alert sent to UD Mobile')

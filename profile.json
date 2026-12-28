@@ -220,6 +220,18 @@
           "prec": 0
         }
       ]
+    },
+    {
+      "id": "wf_days",
+      "ranges": [
+        {
+          "uom": "10",
+          "min": 0,
+          "max": 100000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
     }
   ],
   "nodedefs": [
@@ -303,6 +315,16 @@
           "id": "GV2",
           "name": "Nearest Fire",
           "editor": "wf_mi"
+        },
+        {
+          "id": "GV3",
+          "name": "Direction of Nearest",
+          "editor": "wf_dir"
+        },
+        {
+          "id": "GV4",
+          "name": "Days Since Newest Fire",
+          "editor": "wf_days"
         }
       ],
       "cmds": {
@@ -473,6 +495,11 @@
           "id": "GV5",
           "name": "Last Event",
           "editor": "wf_text"
+        },
+        {
+          "id": "GV6",
+          "name": "Contained This Week",
+          "editor": "wf_num"
         }
       ],
       "cmds": {
